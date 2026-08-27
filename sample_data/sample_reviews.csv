@@ -1,0 +1,9 @@
+id,title,text,rating,product_id,timestamp
+demo-1,Fast delivery,"The package arrived earlier than expected and the product was easy to use.",5,P100,2026-08-20T10:00:00+00:00
+demo-2,Late arrival,"The product itself is fine but the delivery took far too long.",2,P101,2026-08-20T11:00:00+00:00
+demo-3,Packaging issue,"The outer box was damaged and the bottle leaked inside the package.",1,P102,2026-08-21T09:00:00+00:00
+demo-4,Good quality,"I am happy with the quality and would buy this product again.",5,P103,2026-08-21T12:00:00+00:00
+demo-5,Too expensive,"The product works well but the price feels high compared with similar options.",3,P104,2026-08-22T08:00:00+00:00
+demo-6,Hard to use,"The instructions were unclear and it took me a long time to understand how to use it.",2,P105,2026-08-22T14:00:00+00:00
+demo-7,Helpful support,"Customer service answered quickly and explained the solution clearly.",5,P106,2026-08-23T10:00:00+00:00
+demo-8,Quality concern,"After two uses the product stopped working and I expected better durability.",1,P107,2026-08-23T15:00:00+00:00
