@@ -61,6 +61,7 @@ def answer_question(query: str) -> Tuple[str, List[Dict]]:
     response = client.chat.completions.create(
         model=settings.chat_deployment,
         temperature=0.2,
+        max_tokens=500,
         messages=[
             {"role": "system", "content": SYSTEM_PROMPT},
             {

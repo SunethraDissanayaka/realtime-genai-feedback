@@ -1,0 +1,9 @@
+streamlit>=1.36,<2
+openai>=1.40,<3
+azure-search-documents>=11.6.0
+azure-core>=1.30
+azure-eventhub>=5.12
+azure-storage-blob>=12.20
+python-dotenv>=1.0
+pandas>=2.2
+plotly>=5.22

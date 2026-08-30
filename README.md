@@ -1,7 +1,5 @@
 # Real-Time Customer Feedback Intelligence & Generative AI Assistant
 
-An MSc-level end-to-end AI/cloud application implemented on Microsoft Azure.
-
 ## 1. Problem Statement
 
 Organizations receive large volumes of unstructured customer feedback through reviews,
@@ -84,6 +82,26 @@ At question time:
 
 This reduces unsupported generation and provides traceability.
 
+## 5.4 Models, Techniques, Libraries and Frameworks used
+1. Generative AI Model - GPT-4.1-mini - Generates feedback enrichment such as sentiment, topic and summary, and produces grounded answers to user questions
+2. Embedding Model - text-embedding-3-small - Converts customer feedback and user questions into vector embeddings for semantic similarity search. 
+3. Generative AI Technique - Retrieval-Augmented Generation (RAG) - Retrieves relevant customer feedback from Azure AI Search and provides it as evidence to the LLM before generating an answer
+4. Search Technique - Hybrid Search - Combines keyword search and vector similarity search to retrieve relevant feedback
+5. NLP Techniques - Sentiment Analysis, Topic Identification, Summarization - Converts unstructured customer reviews into structured and useful insights.
+5. Vector Search - HNSW Vector Index - Enables efficient similarity search over feedback embeddings in Azure AI Search.
+6. Event-Driven Processing - Event-based / asynchronous architecture - Customer feedback is sent through Azure Event Hubs and automatically processed by an Event Hub-triggered Azure Function
+7. Framework - Streamlit - Provides the interactive web interface for submitting feedback and asking natural-language questions.
+8. Serverless Framework - Azure Functions – Python v2 programming model - Processes incoming feedback events and performs enrichment, storage, embedding generation, and indexing
+9. LLM SDK - OpenAI Python SDK - Communicates with the GPT-4.1-mini and text-embedding-3-small deployments hosted on Azure.
+10. Search Library - azure-search-documents - Connects the Python application to Azure AI Search for indexing and hybrid/vector retrieval
+11. Event Streaming Library - `azure-eventhub` - Publishes customer feedback from the application to Azure Event Hubs.
+12. Storage Library - azure-storage-blob`- Stores raw and AI-processed customer feedback as JSON in Azure Blob Storage.
+13. Configuration - `python-dotenv`- Loads environment variables during local development.                     
+14. Data Processing - Pandas - Handles tabular customer review data and sample datasets.        
+15. Dataset Library - Hugging Face `datasets`- Used during dataset preparation to obtain sample customer-review data
+16. Cloud Platform - Microsoft Azure - Provides the cloud infrastructure for the complete solution.
+17. Monitoring - Azure Application Insights - Supports application monitoring, request tracking, failures, and diagnostics.
+
 ## 6. Application Architecture
 
 Azure resources:
@@ -114,7 +132,7 @@ Azure resources:
 - Azure App Service
 - Application Insights
 - GitHub + GitHub Actions
-- Docker (fallback/portability)
+
 
 ## 8. Repository Structure
 
@@ -153,8 +171,8 @@ Azure resources:
 ### 9.1 Clone and create environment
 
 ```bash
-git clone https://github.com/YOUR-USERNAME/realtime-genai-feedback-azure.git
-cd realtime-genai-feedback-azure
+git clone https://github.com/SunethraDissanayaka/realtime-genai-feedback
+cd realtime-genai-feedback
 
 python -m venv .venv
 ```
@@ -165,11 +183,6 @@ Windows:
 .venv\Scripts\activate
 ```
 
-macOS/Linux:
-
-```bash
-source .venv/bin/activate
-```
 
 Install:
 
@@ -224,7 +237,7 @@ Keep all assignment resources inside it for clear governance and easy cleanup.
 
 ### 10.2 Event Hubs
 Create:
-- namespace: `evhns-msc-feedback-<unique>`
+- namespace: `evhns-feedbackai-<unique>`
 - event hub: `feedback-events`
 
 Create a consumer group for the Function App if you want to isolate the processor.
@@ -354,14 +367,6 @@ Use Application Insights to capture:
 - exception traces
 - App Service health
 
-For the assignment demonstration, show:
-1. Event arriving in Event Hubs.
-2. Function invocation.
-3. Blob objects in raw and processed containers.
-4. Search index document count.
-5. Streamlit query and evidence.
-6. Application Insights logs.
-
 ## 15. Docker Instructions
 
 Build:
@@ -382,15 +387,7 @@ Open:
 
 Docker is included for reproducibility and as a deployment fallback.
 
-## 16. Suggested MSc-Level Experimental Questions
-
-- Does RAG improve groundedness compared with a non-RAG baseline?
-- How does Top-K (3, 5, 10) affect groundedness, relevance, and latency?
-- How accurately does LLM-based topic/sentiment enrichment categorize a manually labeled sample?
-- What is the end-to-end processing delay from Event Hub publication to searchable availability?
-- What failure modes remain when evidence is sparse or contradictory?
-
-## 17. Suggested Demonstration Sequence
+## 16. Suggested Demonstration Sequence
 
 1. Open Azure Portal and show all resources inside one Resource Group.
 2. Show GitHub repository and deployment workflows.

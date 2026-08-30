@@ -1,58 +1,66 @@
-"""Download a small academic sample from Amazon Reviews 2023.
-
-The full dataset is very large, so this script streams only the first N
-usable reviews from the All_Beauty configuration and writes a compact CSV.
-"""
-
 from pathlib import Path
-import csv
-import os
-
+import pandas as pd
 from datasets import load_dataset
 
-OUT = Path("sample_data/amazon_reviews_sample.csv")
-N = int(os.getenv("SAMPLE_SIZE", "500"))
+OUTPUT_DIR = Path("sample_data")
+OUTPUT_FILE = OUTPUT_DIR / "sample_reviews.csv"
 
-dataset = load_dataset(
-    "McAuley-Lab/Amazon-Reviews-2023",
-    "raw_review_All_Beauty",
-    split="full",
-    streaming=True,
-    trust_remote_code=True,
+SAMPLE_SIZE = 500
+
+DATA_URL = (
+    "https://huggingface.co/datasets/"
+    "McAuley-Lab/Amazon-Reviews-2023/"
+    "resolve/main/raw/review_categories/All_Beauty.jsonl"
 )
 
-OUT.parent.mkdir(parents=True, exist_ok=True)
+print("Loading Amazon Reviews 2023 - All Beauty...")
 
-count = 0
-with OUT.open("w", newline="", encoding="utf-8") as f:
-    writer = csv.DictWriter(
-        f,
-        fieldnames=[
-            "id", "title", "text", "rating", "product_id",
-            "timestamp", "verified_purchase", "helpful_vote"
-        ],
+dataset = load_dataset(
+    "json",
+    data_files=DATA_URL,
+    split="train",
+    streaming=True,
+)
+
+print(f"Taking first {SAMPLE_SIZE} reviews...")
+
+rows = []
+
+for i, row in enumerate(dataset):
+    if i >= SAMPLE_SIZE:
+        break
+
+    rows.append(
+        {
+            "id": f"amazon-{i + 1}",
+            "title": row.get("title", ""),
+            "text": row.get("text", ""),
+            "rating": row.get("rating", None),
+            "product_id": row.get("parent_asin", row.get("asin", "")),
+            "source": "Amazon Reviews 2023",
+            "timestamp": row.get("timestamp", None),
+        }
     )
-    writer.writeheader()
 
-    for row in dataset:
-        text = (row.get("text") or "").strip()
-        if len(text) < 25:
-            continue
+df = pd.DataFrame(rows)
 
-        writer.writerow(
-            {
-                "id": f"{row.get('user_id','user')}-{row.get('timestamp','')}",
-                "title": row.get("title") or "",
-                "text": text,
-                "rating": row.get("rating") or 0,
-                "product_id": row.get("parent_asin") or row.get("asin") or "",
-                "timestamp": row.get("timestamp") or "",
-                "verified_purchase": row.get("verified_purchase"),
-                "helpful_vote": row.get("helpful_vote", 0),
-            }
-        )
-        count += 1
-        if count >= N:
-            break
+# Remove rows with no review text
+df = df[
+    df["text"].notna()
+    & (df["text"].astype(str).str.strip() != "")
+].copy()
 
-print(f"Wrote {count} rows to {OUT}")
+OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
+
+df.to_csv(
+    OUTPUT_FILE,
+    index=False,
+    encoding="utf-8",
+)
+
+print()
+print("Download complete.")
+print(f"Rows saved: {len(df)}")
+print(f"Output: {OUTPUT_FILE}")
+print()
+print(df.head())

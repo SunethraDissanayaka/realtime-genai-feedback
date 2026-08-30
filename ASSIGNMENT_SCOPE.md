@@ -71,13 +71,3 @@ Use a small streamed subset (for example 500-5,000 reviews) for the assignment.
 - Evidence citation / abstention prompting
 - LLM-as-judge evaluation plus manual error analysis
 
-## MSc-Level Evaluation
-Recommended research-style comparisons:
-- RAG vs non-RAG baseline
-- Top-K = 3 vs 5 vs 10
-- Groundedness
-- Answer relevance
-- Retrieval Precision@K on a manually labelled question set
-- End-to-end latency
-- Event-to-searchable processing delay
-- Error analysis for sparse/contradictory feedback
