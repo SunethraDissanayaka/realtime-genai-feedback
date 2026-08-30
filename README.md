@@ -51,52 +51,21 @@ flowchart LR
     K -. telemetry .-> I
 ```
 
-**Solution Overview**
+## The proposed solution, 
 
-The proposed Real-Time Customer Feedback Intelligence & Generative AI Assistant addresses the challenges of manually analyzing large volumes of unstructured customer feedback by providing an automated, real-time, AI-powered solution.
+Real-Time Customer Feedback Intelligence & Generative AI Assistant, is an end-to-end cloud-based Generative AI application designed to help organizations efficiently collect, process, analyze, and interact with large volumes of unstructured customer feedback. Traditional manual review of customer comments is time-consuming and makes it difficult to identify recurring issues, customer sentiment, and important product-related insights in a timely manner. The proposed system addresses this problem by combining real-time event processing, Natural Language Processing (NLP), vector search, and Retrieval-Augmented Generation (RAG) within Microsoft Azure.
 
-Real-Time Feedback Collection**
-    -Customers can submit feedback through the Streamlit web application.
-    -New feedback is sent to Azure Event Hubs for real-time event ingestion.
-Automated Feedback Processing
-    -Azure Functions automatically processes each incoming feedback event.
-    -This removes the need for manual processing and supports an event-driven architecture.
-Raw Data Storage
-    -Original customer feedback is stored in the raw-feedback Azure Blob Storage container.
-    -This preserves the original data for traceability and future analysis.
-AI-Based Feedback Enrichment
-    -GPT-4.1-mini analyzes the customer feedback.
-    -The system automatically identifies:
-    -Customer sentiment
-        -Main topic
-        -Feedback summary
-    -Enriched feedback is stored in the processed-feedback Blob Storage container.
-Embedding Generation
-    -The text-embedding-3-small model converts customer feedback into numerical vector embeddings.
-    -These embeddings capture the semantic meaning of the feedback.
-Intelligent Search
-    -Processed feedback and embeddings are indexed in Azure AI Search.
-    -The system uses hybrid search, combining keyword search and vector similarity search.
-    -This enables the application to retrieve feedback based on meaning and context rather than only exact keywords.
-Retrieval-Augmented Generation (RAG)
-    -When a user asks a question, the system retrieves the most relevant customer feedback from Azure AI Search.
-    -Retrieved feedback is provided to GPT-4.1-mini as supporting context.
-    -The model generates an answer based on the retrieved evidence.
-    -This helps reduce unsupported or hallucinated answers.
-Interactive User Interface
-    -The Streamlit application provides three main functions:
-    -Ask the Feedback – Ask natural-language questions and receive grounded AI-generated answers.
-    -Explore Indexed Feedback – Search and inspect feedback stored in the AI Search index.
-    -Send Live Feedback – Submit new feedback into the real-time processing pipeline.
-Cloud Deployment
-    -The Streamlit application is hosted using Azure App Service.
-    -The event-processing component runs using Azure Functions.
-    -Other Azure services, including Event Hubs, Blob Storage, Azure AI Search, and Azure OpenAI, are integrated into the solution.
-Monitoring
-    -Azure Application Insights is used to monitor application execution, failures, and other operational information.
-CI/CD and Version Control
-    -Source code is maintained in GitHub.
-    -GitHub Actions supports automated deployment to Azure, providing a CI/CD workflow for the application.
+The solution follows an event-driven architecture. New customer feedback submitted through the Streamlit web application is sent to Azure Event Hubs, which acts as the real-time event ingestion layer. An event-triggered Azure Function automatically processes each incoming feedback record. The original feedback is stored in Azure Blob Storage for traceability, while the AI processing pipeline uses the deployed GPT-4.1-mini model to extract useful information such as sentiment, topic, and a concise summary.
+
+The processed customer feedback is converted into numerical vector representations using the text-embedding-3-small embedding model. These embeddings, together with the feedback content and metadata, are indexed in Azure AI Search. This enables both semantic/vector similarity search and keyword-based retrieval, allowing the system to identify feedback that is contextually relevant to a user's question rather than relying only on exact keyword matches.
+
+For intelligent question answering, the application implements a Retrieval-Augmented Generation (RAG) approach. When a user asks a natural-language question, the query is converted into an embedding and relevant customer feedback is retrieved from Azure AI Search using hybrid search. The retrieved reviews are then supplied as contextual evidence to GPT-4.1-mini. The model generates an answer based on the retrieved customer feedback, reducing the risk of unsupported or hallucinated responses and providing users with evidence supporting the generated answer.
+
+The Streamlit user interface provides three main capabilities: Ask the Feedback, where users can ask natural-language questions and receive grounded AI-generated answers; Explore Indexed Feedback, where users can search and inspect processed customer feedback; and Send Live Feedback, where new feedback can be submitted into the real-time processing pipeline.
+
+The complete solution is hosted on Microsoft Azure, with the Streamlit application deployed through Azure App Service and the event-processing component implemented using Azure Functions. Azure Application Insights supports monitoring and diagnostics, while GitHub and GitHub Actions provide source control and automated CI/CD deployment.
+
+Overall, the solution transforms the traditional customer feedback analysis process from a largely manual and reactive activity into an automated, real-time, searchable, and AI-assisted intelligence system
 
 ## 4. Dataset
 
