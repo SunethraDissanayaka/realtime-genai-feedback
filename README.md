@@ -51,6 +51,53 @@ flowchart LR
     K -. telemetry .-> I
 ```
 
+**Solution Overview**
+
+The proposed Real-Time Customer Feedback Intelligence & Generative AI Assistant addresses the challenges of manually analyzing large volumes of unstructured customer feedback by providing an automated, real-time, AI-powered solution.
+
+Real-Time Feedback Collection**
+    -Customers can submit feedback through the Streamlit web application.
+    -New feedback is sent to Azure Event Hubs for real-time event ingestion.
+Automated Feedback Processing
+    -Azure Functions automatically processes each incoming feedback event.
+    -This removes the need for manual processing and supports an event-driven architecture.
+Raw Data Storage
+    -Original customer feedback is stored in the raw-feedback Azure Blob Storage container.
+    -This preserves the original data for traceability and future analysis.
+AI-Based Feedback Enrichment
+    -GPT-4.1-mini analyzes the customer feedback.
+    -The system automatically identifies:
+    -Customer sentiment
+        -Main topic
+        -Feedback summary
+    -Enriched feedback is stored in the processed-feedback Blob Storage container.
+Embedding Generation
+    -The text-embedding-3-small model converts customer feedback into numerical vector embeddings.
+    -These embeddings capture the semantic meaning of the feedback.
+Intelligent Search
+    -Processed feedback and embeddings are indexed in Azure AI Search.
+    -The system uses hybrid search, combining keyword search and vector similarity search.
+    -This enables the application to retrieve feedback based on meaning and context rather than only exact keywords.
+Retrieval-Augmented Generation (RAG)
+    -When a user asks a question, the system retrieves the most relevant customer feedback from Azure AI Search.
+    -Retrieved feedback is provided to GPT-4.1-mini as supporting context.
+    -The model generates an answer based on the retrieved evidence.
+    -This helps reduce unsupported or hallucinated answers.
+Interactive User Interface
+    -The Streamlit application provides three main functions:
+    -Ask the Feedback – Ask natural-language questions and receive grounded AI-generated answers.
+    -Explore Indexed Feedback – Search and inspect feedback stored in the AI Search index.
+    -Send Live Feedback – Submit new feedback into the real-time processing pipeline.
+Cloud Deployment
+    -The Streamlit application is hosted using Azure App Service.
+    -The event-processing component runs using Azure Functions.
+    -Other Azure services, including Event Hubs, Blob Storage, Azure AI Search, and Azure OpenAI, are integrated into the solution.
+Monitoring
+    -Azure Application Insights is used to monitor application execution, failures, and other operational information.
+CI/CD and Version Control
+    -Source code is maintained in GitHub.
+    -GitHub Actions supports automated deployment to Azure, providing a CI/CD workflow for the application.
+
 ## 4. Dataset
 
 Recommended dataset: **McAuley-Lab/Amazon-Reviews-2023**, using a small streamed sample
@@ -387,16 +434,3 @@ Open:
 
 Docker is included for reproducibility and as a deployment fallback.
 
-## 16. Suggested Demonstration Sequence
-
-1. Open Azure Portal and show all resources inside one Resource Group.
-2. Show GitHub repository and deployment workflows.
-3. Run the Streamlit UI.
-4. Submit live feedback.
-5. Show Event Hubs metrics.
-6. Show Function execution.
-7. Show raw and processed Blob JSON.
-8. Show the indexed document.
-9. Ask a grounded business question.
-10. Show evidence used by the answer.
-11. Show evaluation results and Application Insights.
